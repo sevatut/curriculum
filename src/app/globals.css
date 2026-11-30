@@ -60,6 +60,7 @@
   --color-expert-bar: var(--expert-bar);
   --color-master: var(--master);
   --color-skill-text: var(--skill-text);
+  --color-chip-hover: var(--chip-hover);
 
   /* Языки */
   --color-lang-a1: var(--lang-a1);
@@ -91,6 +92,24 @@
 
   --default-transition-duration: var(--transition-duration);
   --default-transition-timing-function: var(--transition-timing-function);
+
+  --animate-remove-hint: remove-hint 0.45s ease-in-out both;
+}
+
+@keyframes remove-hint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
 }
 
 :root {
@@ -183,6 +202,8 @@
   --expert-bar: #ffb800;
   --master: #c63031;
   --skill-text: #767676;
+  --chip-hover: #000000;
+  --removal-hover: #c630311a;
 
   /* Языки */
   --lang-a1: #ff812bb4;
@@ -251,6 +272,7 @@
   --competent: #335d35;
   --competent-bar: #66bb6a;
   --expert: #7f5c00;
+  --chip-hover: #fff9f9;
 
   /* Аватар */
   --avatar-muted: #6e6e6e;

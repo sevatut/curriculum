@@ -1,7 +1,11 @@
 import { cn } from 'cn'
 
-import { proficiencyConfig } from '@/entities/language/model/proficiency-config'
 import type { Proficiency } from '@/entities/language/model/proficiency'
+import { proficiencyConfig } from '@/entities/language/model/proficiency-config'
+import {
+  removalSelectedLabelClassName,
+  removalSelectedMarkerClassName,
+} from '@/shared/ui/removal-selection'
 
 type LanguageItemProps = {
   name: string
@@ -24,13 +28,21 @@ export function LanguageItem({
     >
       <span
         className={cn(
-          'font-medium',
-          selected ? 'text-foreground' : proficiencyConfig[proficiency],
+          'font-medium group-hover:text-chip-hover',
+          proficiencyConfig[proficiency],
+          selected && removalSelectedMarkerClassName,
         )}
       >
         {label}
       </span>
-      <span className={selected ? 'text-foreground' : 'text-skill-text'}>{name}</span>
+      <span
+        className={cn(
+          'group-hover:text-chip-hover',
+          selected ? removalSelectedLabelClassName : 'text-skill-text',
+        )}
+      >
+        {name}
+      </span>
     </div>
   )
 }

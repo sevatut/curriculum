@@ -5,7 +5,7 @@ import { useT } from 'next-i18next/client'
 import type { CvFormFieldsProps } from '@/features/cv/cv-form/ui/types'
 import { TextField } from '@/shared/ui/text-field/text-field'
 
-const fieldClassName = 'max-w-none'
+const fieldClassName = 'min-w-0 max-w-none'
 
 export function CvFormFields({ values, disabled = false }: CvFormFieldsProps) {
   const { t } = useT('cvs')

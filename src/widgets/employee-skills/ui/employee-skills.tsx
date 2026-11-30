@@ -65,7 +65,7 @@ export function EmployeeSkills({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-310 flex-1 flex-col px-6 pt-8">
+    <div className=" flex w-full max-w-310 flex-1 flex-col px-6 pt-8">
       {removing && groups.length > 0 && (
         <p role="status" className="mb-10 text-3xl text-foreground">
           {t('skills.selectToRemove')}

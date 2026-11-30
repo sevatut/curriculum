@@ -60,7 +60,7 @@ export function AppSidebarLayout({
           userAvatar={userAvatar}
         />
         <SidebarInset>
-          <div className="flex items-center px-4 py-3 md:hidden">
+          <div className="flex items-center px-4 py-3 min-[769px]:hidden">
             <SidebarTrigger />
           </div>
           {children}

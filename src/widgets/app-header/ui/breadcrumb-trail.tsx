@@ -23,7 +23,7 @@ export function BreadcrumbTrail({
 }) {
   return (
     <Breadcrumb aria-label={label}>
-      <BreadcrumbList className="gap-2 pb-1 text-base leading-6 tracking-basic">
+      <BreadcrumbList className="w-full flex-nowrap gap-2 overflow-hidden pb-1 text-base leading-6 tracking-basic">
         {crumbTrail(items).map((item, index) => (
           <Fragment key={index}>
             {item.withSeparator && (
@@ -33,14 +33,16 @@ export function BreadcrumbTrail({
                 </span>
               </BreadcrumbSeparator>
             )}
-            <BreadcrumbItem className="min-w-0">
+            <BreadcrumbItem
+              className={item.isPrimary ? 'min-w-0 shrink overflow-hidden' : 'shrink-0'}
+            >
               {item.href ? (
                 <BreadcrumbLink
                   render={<Link href={item.href} />}
                   className={cn(
                     'truncate',
                     item.isPrimary
-                      ? 'text-primary hover:text-primary/80'
+                      ? 'block max-w-full text-primary hover:text-primary/80'
                       : 'hover:text-primary',
                   )}
                 >

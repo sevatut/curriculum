@@ -1,7 +1,7 @@
 import type { Proficiency } from '@/entities/language/model/proficiency'
 
 export const proficiencyConfig: Record<Proficiency, string> = {
-  A1: 'text-skill-text',
+  A1: 'text-lang-a1',
   A2: 'text-lang-a2',
   B1: 'text-lang-b1',
   B2: 'text-lang-b2',

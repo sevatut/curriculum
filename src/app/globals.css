@@ -62,6 +62,7 @@
   --color-skill-text: var(--skill-text);
 
   /* Языки */
+  --color-lang-a1: var(--lang-a1);
   --color-lang-a2: var(--lang-a2);
   --color-lang-b1: var(--lang-b1);
   --color-lang-b2: var(--lang-b2);
@@ -184,10 +185,11 @@
   --skill-text: #767676;
 
   /* Языки */
+  --lang-a1: #ff812bb4;
   --lang-a2: #ff812b;
-  --lang-b1: #d1a847;
+  --lang-b1: #feef58b4;
   --lang-b2: #feef58;
-  --lang-c1: #70b13c;
+  --lang-c1: #71b13cb4;
   --lang-c2: #266b09;
 
   /* Аватар */

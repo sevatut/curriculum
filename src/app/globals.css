@@ -206,11 +206,11 @@
   --removal-hover: #c630311a;
 
   /* Языки */
-  --lang-a1: #ff812bb4;
-  --lang-a2: #ff812b;
-  --lang-b1: #feef58b4;
-  --lang-b2: #feef58;
-  --lang-c1: #71b13cb4;
+  --lang-a1: #c2410c;
+  --lang-a2: #9a3412;
+  --lang-b1: #a16207;
+  --lang-b2: #854d0e;
+  --lang-c1: #3f7d1c;
   --lang-c2: #266b09;
 
   /* Аватар */
@@ -273,6 +273,14 @@
   --competent-bar: #66bb6a;
   --expert: #7f5c00;
   --chip-hover: #fff9f9;
+
+  /* Языки */
+  --lang-a1: #e8873a;
+  --lang-a2: #ff812b;
+  --lang-b1: #c3b84e;
+  --lang-b2: #feef58;
+  --lang-c1: #7dba45;
+  --lang-c2: #6fbf3a;
 
   /* Аватар */
   --avatar-muted: #6e6e6e;

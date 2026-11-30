@@ -22,13 +22,13 @@ export function LanguageItem({
 }: LanguageItemProps) {
   return (
     <div
-      className="flex items-center gap-3"
+      className="flex items-center gap-6"
       role="group"
       aria-label={`${name} — ${label}`}
     >
       <span
         className={cn(
-          'font-medium group-hover:text-chip-hover',
+          'font-semibold text-lg group-hover:text-chip-hover',
           proficiencyConfig[proficiency],
           selected && removalSelectedMarkerClassName,
         )}

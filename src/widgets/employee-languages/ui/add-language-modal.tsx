@@ -3,8 +3,11 @@
 import { useT } from 'next-i18next/client'
 import { useState, useTransition } from 'react'
 
-import type { Proficiency } from '@/entities/language/model/proficiency'
-import { proficiencyLevels } from '@/entities/language/model/proficiency'
+import { proficiencyLabel } from '@/entities/language/model/proficiency-label'
+import {
+  proficiencyLevels,
+  type Proficiency,
+} from '@/entities/language/model/proficiency'
 import { Modal } from '@/shared/ui/modal/modal'
 import { SelectField } from '@/shared/ui/select-field/select-field'
 import { addEmployeeLanguage } from '@/widgets/employee-languages/api/add-employee-language'
@@ -33,7 +36,7 @@ export function AddLanguageModal({
 
   const levelOptions = proficiencyLevels.map((level) => ({
     value: level,
-    label: t(`languages.levels.${level}`),
+    label: proficiencyLabel(t, level),
   }))
 
   function onLanguageChange(value: string) {

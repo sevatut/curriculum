@@ -3,6 +3,7 @@ export { deleteProfileLanguage } from '@/entities/language/api/delete-profile-la
 export { getLanguages } from '@/entities/language/api/get-languages'
 export { getProfileLanguages } from '@/entities/language/api/get-profile-languages'
 export { updateProfileLanguage } from '@/entities/language/api/update-profile-language'
+export { proficiencyLabel } from '@/entities/language/model/proficiency-label'
 export { proficiencyLevels } from '@/entities/language/model/proficiency'
 export type { Language, ProfileLanguage } from '@/entities/language/model/language'
 export type { Proficiency } from '@/entities/language/model/proficiency'

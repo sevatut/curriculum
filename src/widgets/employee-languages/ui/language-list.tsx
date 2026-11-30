@@ -2,6 +2,7 @@
 
 import { useT } from 'next-i18next/client'
 
+import { proficiencyLabel } from '@/entities/language/model/proficiency-label'
 import { LanguageEntry } from '@/widgets/employee-languages/ui/language-entry'
 import type { LanguageListProps } from '@/widgets/employee-languages/ui/types'
 
@@ -24,7 +25,7 @@ export function LanguageList({
         <LanguageEntry
           key={language.id}
           language={language}
-          label={t(`languages.levels.${language.proficiency}`)}
+          label={proficiencyLabel(t, language.proficiency)}
           selectable={selectable}
           selected={selected.includes(language.name)}
           onToggle={onToggle}

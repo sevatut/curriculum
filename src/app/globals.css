@@ -60,6 +60,15 @@
   --color-expert-bar: var(--expert-bar);
   --color-master: var(--master);
   --color-skill-text: var(--skill-text);
+  --color-chip-hover: var(--chip-hover);
+
+  /* Языки */
+  --color-lang-a1: var(--lang-a1);
+  --color-lang-a2: var(--lang-a2);
+  --color-lang-b1: var(--lang-b1);
+  --color-lang-b2: var(--lang-b2);
+  --color-lang-c1: var(--lang-c1);
+  --color-lang-c2: var(--lang-c2);
 
   /* Языки */
   --color-lang-a2: var(--lang-a2);
@@ -90,6 +99,24 @@
 
   --default-transition-duration: var(--transition-duration);
   --default-transition-timing-function: var(--transition-timing-function);
+
+  --animate-remove-hint: remove-hint 0.45s ease-in-out both;
+}
+
+@keyframes remove-hint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
 }
 
 :root {
@@ -182,6 +209,16 @@
   --expert-bar: #ffb800;
   --master: #c63031;
   --skill-text: #767676;
+  --chip-hover: #000000;
+  --removal-hover: #c630311a;
+
+  /* Языки */
+  --lang-a1: #c2410c;
+  --lang-a2: #9a3412;
+  --lang-b1: #a16207;
+  --lang-b2: #854d0e;
+  --lang-c1: #3f7d1c;
+  --lang-c2: #266b09;
 
   /* Языки */
   --lang-a2: #ff812b;
@@ -249,6 +286,15 @@
   --competent: #335d35;
   --competent-bar: #66bb6a;
   --expert: #7f5c00;
+  --chip-hover: #fff9f9;
+
+  /* Языки */
+  --lang-a1: #e8873a;
+  --lang-a2: #ff812b;
+  --lang-b1: #c3b84e;
+  --lang-b2: #feef58;
+  --lang-c1: #7dba45;
+  --lang-c2: #6fbf3a;
 
   /* Аватар */
   --avatar-muted: #6e6e6e;

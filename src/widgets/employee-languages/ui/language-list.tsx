@@ -20,18 +20,25 @@ export function LanguageList({
   }
 
   return (
-    <ul className="grid grid-cols-3 gap-x-0 gap-y-6 pl-4">
-      {languages.map((language) => (
-        <LanguageEntry
-          key={language.id}
-          language={language}
-          label={proficiencyLabel(t, language.proficiency)}
-          selectable={selectable}
-          selected={selected.includes(language.name)}
-          onToggle={onToggle}
-          onOpen={onOpen}
-        />
-      ))}
-    </ul>
+    <>
+      {selectable && (
+        <p role="status" className="mb-10 text-3xl text-foreground">
+          {t('languages.selectToRemove')}
+        </p>
+      )}
+      <ul className="grid grid-cols-3 gap-x-0 gap-y-6 pl-4">
+        {languages.map((language) => (
+          <LanguageEntry
+            key={language.id}
+            language={language}
+            label={proficiencyLabel(t, language.proficiency)}
+            selectable={selectable}
+            selected={selected.includes(language.name)}
+            onToggle={onToggle}
+            onOpen={onOpen}
+          />
+        ))}
+      </ul>
+    </>
   )
 }

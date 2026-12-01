@@ -2,6 +2,10 @@ import { cn } from 'cn'
 
 import { masteryConfig } from '@/entities/skill/model/mastery-config'
 import type { SkillItemProps } from '@/entities/skill/model/types'
+import {
+  removalSelectedLabelClassName,
+  removalSelectedMarkerClassName,
+} from '@/shared/ui/removal-selection'
 
 export function SkillItem({ name, mastery, selected = false }: SkillItemProps) {
   const config = masteryConfig[mastery]
@@ -12,19 +16,25 @@ export function SkillItem({ name, mastery, selected = false }: SkillItemProps) {
       role="group"
       aria-label={`${name} — ${mastery}`}
     >
-      <div
-        className={cn('h-1 w-20', selected ? 'bg-novice' : config.bgClass)}
-        aria-hidden="true"
-      >
-        {!selected && (
-          <div
-            className={`h-1 ${config.barClass}`}
-            aria-hidden="true"
-            style={{ width: `${config.progress}%` }}
-          />
-        )}
+      <div className={cn('h-1 w-20', config.bgClass)} aria-hidden="true">
+        <div
+          className={cn(
+            'h-1',
+            config.barClass,
+            selected && removalSelectedMarkerClassName,
+          )}
+          aria-hidden="true"
+          style={{ width: `${config.progress}%` }}
+        />
       </div>
-      <span className={selected ? 'text-foreground' : 'text-skill-text'}>{name}</span>
+      <span
+        className={cn(
+          'group-hover:text-chip-hover',
+          selected ? removalSelectedLabelClassName : 'text-skill-text',
+        )}
+      >
+        {name}
+      </span>
     </div>
   )
 }

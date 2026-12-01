@@ -49,7 +49,7 @@ describe('useIsMobile', () => {
     mockMatchMedia(false)
     renderHook(() => useIsMobile())
 
-    expect(window.matchMedia).toHaveBeenCalledWith('(max-width: 767px)')
+    expect(window.matchMedia).toHaveBeenCalledWith('(max-width: 768px)')
   })
 
   it('реагирует на изменение media query', () => {

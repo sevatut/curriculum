@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from 'next-i18next/client'
 import { useState, useTransition } from 'react'
 
 import type { ProfileSkill } from '@/entities/skill/model/skill'
@@ -27,6 +28,7 @@ export function EmployeeSkills({
   const [selected, setSelected] = useState<string[]>([])
   const [error, setError] = useState<SkillActionError>()
   const [pending, startTransition] = useTransition()
+  const { t } = useT('employees')
 
   const groups = groupSkillsByCategory(skills, categories)
   const available = availableSkills(catalog, skills)
@@ -63,7 +65,13 @@ export function EmployeeSkills({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-310 flex-1 flex-col px-6 pt-8">
+    <div className=" flex w-full max-w-310 flex-1 flex-col px-6 pt-8">
+      {removing && groups.length > 0 && (
+        <p role="status" className="mb-10 text-3xl text-foreground">
+          {t('skills.selectToRemove')}
+        </p>
+      )}
+
       {groups.length > 0 && (
         <SkillGroupList
           groups={groups}

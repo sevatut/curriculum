@@ -23,9 +23,7 @@ const confirmButton = () =>
 
 async function chooseLevel(level: string) {
   await userEvent.click(screen.getByRole('button', { name: 'languages.modal.level' }))
-  await userEvent.click(
-    screen.getByRole('option', { name: `languages.levels.${level}` }),
-  )
+  await userEvent.click(screen.getByRole('option', { name: level }))
 }
 
 describe('UpdateLanguageModal', () => {
@@ -46,7 +44,7 @@ describe('UpdateLanguageModal', () => {
     expect(languageSelect).toHaveTextContent('English')
     expect(
       screen.getByRole('button', { name: 'languages.modal.level' }),
-    ).toHaveTextContent('languages.levels.B2')
+    ).toHaveTextContent('B2')
   })
 
   it('пока уровень не изменён, подтверждение заблокировано', () => {

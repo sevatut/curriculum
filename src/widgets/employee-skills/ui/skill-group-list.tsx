@@ -1,5 +1,11 @@
+import { cn } from 'cn'
+
 import type { ProfileSkill } from '@/entities/skill/model/skill'
 import { SkillItem } from '@/entities/skill/ui/skill-item'
+import {
+  removalHintClassName,
+  removalSelectedClassName,
+} from '@/shared/ui/removal-selection'
 import type { SkillGroup } from '@/widgets/employee-skills/model/skill-groups'
 
 type SkillGroupListProps = {
@@ -11,7 +17,7 @@ type SkillGroupListProps = {
 }
 
 const buttonClassName =
-  '-m-2 cursor-pointer rounded-sm p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50'
+  'group -m-2 cursor-pointer rounded-sm border border-transparent p-2 text-left outline-none hover:bg-foreground/12 focus-visible:ring-2 focus-visible:ring-ring/50'
 
 export function SkillGroupList({
   groups,
@@ -36,7 +42,11 @@ export function SkillGroupList({
                       type="button"
                       aria-pressed={checked}
                       onClick={() => onToggle(skill.name)}
-                      className={buttonClassName}
+                      className={cn(
+                        buttonClassName,
+                        removalHintClassName,
+                        checked && removalSelectedClassName,
+                      )}
                     >
                       <SkillItem
                         name={skill.name}

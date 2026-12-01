@@ -1,5 +1,9 @@
 import { render, screen } from '@testing-library/react'
 
+import {
+  removalSelectedLabelClassName,
+  removalSelectedMarkerClassName,
+} from '@/shared/ui/removal-selection'
 import { LanguageItem } from '@/widgets/employee-languages/ui/language-item'
 
 describe('LanguageItem', () => {
@@ -14,7 +18,7 @@ describe('LanguageItem', () => {
   })
 
   it.each([
-    ['A1', 'text-skill-text'],
+    ['A1', 'text-lang-a1'],
     ['B1', 'text-lang-b1'],
     ['C2', 'text-lang-c2'],
     ['Native', 'text-primary'],
@@ -24,11 +28,16 @@ describe('LanguageItem', () => {
     expect(screen.getByText('L')).toHaveClass(className)
   })
 
-  it('в выбранном состоянии оба текста подсвечены foreground', () => {
+  it('в выбранном состоянии уровень приглушён, а название зачёркнуто', () => {
     render(<LanguageItem name="English" proficiency="C1" label="Advanced" selected />)
 
-    expect(screen.getByText('Advanced')).toHaveClass('text-foreground')
-    expect(screen.getByText('English')).toHaveClass('text-foreground')
-    expect(screen.getByText('Advanced')).not.toHaveClass('text-lang-c1')
+    expect(screen.getByText('Advanced')).toHaveClass(
+      'text-lang-c1',
+      removalSelectedMarkerClassName,
+    )
+    expect(screen.getByText('English')).toHaveClass(
+      ...removalSelectedLabelClassName.split(' '),
+    )
+    expect(screen.getByText('English')).not.toHaveClass('text-skill-text')
   })
 })

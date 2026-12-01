@@ -34,9 +34,7 @@ describe('LanguageList', () => {
     renderList()
 
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
-    expect(
-      screen.getByRole('group', { name: 'English — languages.levels.B2' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'English — B2' })).toBeInTheDocument()
     expect(
       screen.getByRole('group', { name: 'Russian — languages.levels.Native' }),
     ).toBeInTheDocument()

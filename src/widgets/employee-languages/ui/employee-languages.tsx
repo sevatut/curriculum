@@ -67,7 +67,7 @@ export function EmployeeLanguages({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-310 flex-1 flex-col px-6 pt-8">
+    <div className="flex w-full max-w-310 flex-1 flex-col px-6 pt-8">
       <LanguageList
         languages={languages}
         selectable={removing}

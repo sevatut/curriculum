@@ -47,7 +47,7 @@ describe('AddLanguageModal', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: 'languages.modal.level' }),
-    ).toHaveTextContent('languages.levels.A1')
+    ).toHaveTextContent('A1')
   })
 
   it('кнопка подтверждения заблокирована, пока язык не выбран', () => {
@@ -90,7 +90,7 @@ describe('AddLanguageModal', () => {
 
     await chooseLanguage('French')
     await userEvent.click(screen.getByRole('button', { name: 'languages.modal.level' }))
-    await userEvent.click(screen.getByRole('option', { name: 'languages.levels.C1' }))
+    await userEvent.click(screen.getByRole('option', { name: 'C1' }))
     await userEvent.click(confirmButton())
 
     await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1))

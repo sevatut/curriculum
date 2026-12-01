@@ -2,6 +2,10 @@ import { render, screen } from '@testing-library/react'
 
 import { masteryConfig } from '@/entities/skill/model/mastery-config'
 import { SkillItem } from '@/entities/skill/ui/skill-item'
+import {
+  removalSelectedLabelClassName,
+  removalSelectedMarkerClassName,
+} from '@/shared/ui/removal-selection'
 
 describe('SkillItem', () => {
   it('показывает название и доступную подпись с уровнем', () => {
@@ -29,11 +33,16 @@ describe('SkillItem', () => {
     },
   )
 
-  it('в выбранном состоянии прячет полосу прогресса и подсвечивает название', () => {
+  it('в выбранном состоянии приглушает полосу и зачёркивает название', () => {
     const { container } = render(<SkillItem name="React" mastery="Master" selected />)
 
-    expect(container.querySelectorAll('[aria-hidden="true"]')).toHaveLength(1)
-    expect(screen.getByText('React')).toHaveClass('text-foreground')
+    expect(container.querySelector('[style*="width"]')).toHaveClass(
+      removalSelectedMarkerClassName,
+    )
+    expect(screen.getByText('React')).toHaveClass(
+      ...removalSelectedLabelClassName.split(' '),
+    )
+    expect(screen.getByText('React')).not.toHaveClass('text-skill-text')
   })
 
   it('в обычном состоянии название приглушено', () => {

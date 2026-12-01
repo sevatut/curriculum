@@ -145,7 +145,7 @@ function Sidebar({ className, children, dir, ...props }: React.ComponentProps<'d
 
   return (
     <div
-      className="group peer hidden text-sidebar-foreground md:block"
+      className="group peer hidden text-sidebar-foreground min-[769px]:block"
       data-state={state}
       data-collapsible={state === 'collapsed' ? 'icon' : ''}
       data-slot="sidebar"
@@ -157,7 +157,7 @@ function Sidebar({ className, children, dir, ...props }: React.ComponentProps<'d
       <div
         data-slot="sidebar-container"
         className={cn(
-          'fixed inset-y-0 left-0 z-10 hidden h-svh w-(--sidebar-width) transition-[width] duration-200 ease-linear group-data-[collapsible=icon]:w-(--sidebar-width-icon) md:flex',
+          'fixed inset-y-0 left-0 z-10 hidden h-svh w-(--sidebar-width) transition-[width] duration-200 ease-linear group-data-[collapsible=icon]:w-(--sidebar-width-icon) min-[769px]:flex',
           className,
         )}
         {...props}
@@ -204,7 +204,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        'relative flex w-full flex-1 flex-col bg-background mx-6',
+        'relative mx-6 flex min-w-0 flex-1 flex-col overflow-x-hidden bg-background',
         className,
       )}
       {...props}

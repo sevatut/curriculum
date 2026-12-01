@@ -1,8 +1,14 @@
+import { cn } from 'cn'
+
+import {
+  removalHintClassName,
+  removalSelectedClassName,
+} from '@/shared/ui/removal-selection'
 import { LanguageItem } from '@/widgets/employee-languages/ui/language-item'
 import type { LanguageEntryProps } from '@/widgets/employee-languages/ui/types'
 
 const buttonClassName =
-  '-m-2 cursor-pointer rounded-(--button-radius) p-2 text-left outline-none hover:bg-foreground/12 focus-visible:ring-2 focus-visible:ring-ring/50'
+  'group -m-2 cursor-pointer rounded-sm border border-transparent p-2 text-left outline-none hover:bg-foreground/12 focus-visible:ring-2 focus-visible:ring-ring/50'
 
 export function LanguageEntry({
   language,
@@ -36,7 +42,11 @@ export function LanguageEntry({
           type="button"
           aria-pressed={selected}
           onClick={toggle}
-          className={buttonClassName}
+          className={cn(
+            buttonClassName,
+            removalHintClassName,
+            selected && removalSelectedClassName,
+          )}
         >
           {item}
         </button>
